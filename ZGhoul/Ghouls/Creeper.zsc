@@ -133,7 +133,7 @@ class GS_Creeper : GS_GhoulBase
 	
 	override int DamageMobj(Actor i, Actor s, int damage, Name mod, int flags, double angle)
 	{
-		int dmg = Actor.DamageMobj(i, s, damage, mod, flags, angle);
+		int dmg = Super.DamageMobj(i, s, damage, mod, flags, angle);
 		
 		if (bKILLED || damage < 1)	return dmg;
 		if (!bNOPAIN && !(flags & DMG_NO_PAIN) && (!i || !i.bPAINLESS))
@@ -469,6 +469,8 @@ class GS_CreeperTrace : LineTracer
 
 class GS_CreeperPopup : Actor
 {
+	const DAMAGE_MONSTER = 1000;
+	const DAMAGE_PLAYER = 50;
 	const maxdiv = 4;
 	const _height = 56;
 	const hdiv = _height / maxdiv;
@@ -495,8 +497,18 @@ class GS_CreeperPopup : Actor
 	{
 		if (!Tracer)	return;
 		isalive = (primary && !Tracer.bKILLED);
-		int dmg = (tracer is "PlayerPawn") ? 50 : 1000;
-		dmg = Tracer.DamageMobj(self, target, dmg, DamageType, DMG_THRUSTLESS);
+		int flags = DMG_THRUSTLESS|DMG_NO_ARMOR;
+		bool plr = (tracer is 'PlayerPawn');
+		
+		int dmg = DAMAGE_MONSTER;
+		if (plr)	
+			dmg = DAMAGE_PLAYER;
+		else if (tracer.health >= 10000)
+		{
+			flags |= DMG_NO_PROTECT;
+			dmg = int(Max(tracer.health, tracer.default.health) * 0.1);
+		}
+		dmg = Tracer.DamageMobj(self, target, dmg, DamageType, flags);
 		if (heal && dmg > 0 && Target && !Target.bKILLED)	Target.GiveBody(10);
 		killcheck = (isalive && Tracer.bKILLED);
 	}

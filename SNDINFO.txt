@@ -1,14 +1,28 @@
-weapons/dnrocketexplo	dexplo
-
 // GHOUL SOUNDS
 
-Ghoul/Damaged	"Sounds/GhoulDamaged.ogg"
-Ghoul/Explode1	"Sounds/GhoulExplode1.wav"
-Ghoul/Explode2	"Sounds/GhoulExplode2.flac"
+GS/Damaged		"Sounds/AGhoul/Damaged.ogg"
+GS/Explode1		"Sounds/AGhoul/Explode1.wav"
+GS/Explode2		"Sounds/AGhoul/Explode2.flac"
+GS/Spawn		"Sounds/AGhoul/Spawn.ogg"
+GS/TeleLong		"Sounds/AGhoul/TeleLong.ogg"
+GS/Teleport		"Sounds/AGhoul/TeleShort.ogg"
+GS/TeleSting	"Sounds/AGhoul/TeleSting.ogg"
+GS/TeleExtra	"Sounds/AGhoul/TeleExtra.ogg"
+GS/TeleLoop		"Sounds/AGhoul/TeleLoop.ogg"
+GS/TeleEnd		"Sounds/AGhoul/TeleEnd.ogg"
 
-$limit Ghoul/Damaged 0
-$limit Ghoul/Explode1 0
-$limit Ghoul/Explode2 0
+
+$limit GS/Damaged 0
+$limit GS/Explode1 0
+$limit GS/Explode2 0
+$limit GS/Spawn 0
+$limit GS/TeleLong 0
+$limit GS/TeleSting 0
+$limit GS/TeleExtra 0
+$limit GS/TeleLoop 0
+$limit GS/TeleEnd 0
+$limit GS/Teleport 0
+$pitchset GS/Teleport 1.0
 
 Jitterskull/Chase1	"Sounds/Jitterskull/Chase1.wav"
 Jitterskull/Chase2	"Sounds/Jitterskull/Chase2.wav"
@@ -22,6 +36,7 @@ Jitterskull/Pain2	"Sounds/Jitterskull/Pain2.wav"
 Jitterskull/Pain3	"Sounds/Jitterskull/Pain3.wav"
 Jitterskull/Pain4	"Sounds/Jitterskull/Pain4.wav"
 Jitterskull/Death	"Sounds/Jitterskull/Death.wav"
+Jitterskull/Gulp	"Sounds/Jitterskull/Gulp.ogg"
 
 $limit Jitterskull/Chew 0
 $pitchset Jitterskull/Chew 1.0
@@ -84,6 +99,8 @@ Yurei/Woosh			"Sounds/Yurei/Woosh.wav"
 Yurei/Scream1		"Sounds/Yurei/YureiScream1.ogg"
 Yurei/Scream2		"Sounds/Yurei/YureiScream2.ogg"
 
+$limit Yurei/Warning 0
+
 Choke/Chase			"Sounds/Choke/Chase.flac"
 Choke/Melee			"Sounds/Choke/Melee.flac"
 Choke/Gargle		"Sounds/Choke/Gargle.flac"
@@ -113,3 +130,55 @@ Frostbite/Death		"Sounds/Frostbite/Death.wav"
 
 $random Frostbite/Twinkle { Frostbite/Ting1 Frostbite/Ting2 Frostbite/Ting3 Frostbite/Ting4 Frostbite/Ting5 Frostbite/Ting6 }
 
+Hamstring/See		"Sounds/Hamstring/Taunt.wav"
+Hamstring/SStart	"Sounds/Hamstring/StringStart.wav"
+Hamstring/SLoop		"Sounds/Hamstring/StringLoop.wav"
+Hamstring/SStop		"Sounds/Hamstring/StringHit.wav"
+Hamstring/Attack01	"Sounds/Hamstring/Attack01.ogg"
+Hamstring/Attack02	"Sounds/Hamstring/Attack02.ogg"
+Hamstring/Attack03	"Sounds/Hamstring/Attack03.ogg"
+Hamstring/Attack04	"Sounds/Hamstring/Attack04.ogg"
+Hamstring/Attack05	"Sounds/Hamstring/Attack05.ogg"
+Hamstring/Attack06	"Sounds/Hamstring/Attack06.ogg"
+Hamstring/Chase01	"Sounds/Hamstring/Chase01.ogg"
+Hamstring/Chase02	"Sounds/Hamstring/Chase02.ogg"
+Hamstring/Death		"Sounds/Hamstring/Death.ogg"
+Hamstring/Enrage01	"Sounds/Hamstring/Enrage01.ogg"
+Hamstring/Enrage02	"Sounds/Hamstring/Enrage02.ogg"
+Hamstring/Laugh01	"Sounds/Hamstring/Laugh01.ogg"
+Hamstring/Laugh02	"Sounds/Hamstring/Laugh02.ogg"
+Hamstring/Laugh03	"Sounds/Hamstring/Laugh03.ogg"
+Hamstring/Laugh04	"Sounds/Hamstring/Laugh04.ogg"
+Hamstring/Laugh05	"Sounds/Hamstring/Laugh05.ogg"
+Hamstring/Lunge		"Sounds/Hamstring/Lunge.ogg"
+Hamstring/Pain01	"Sounds/Hamstring/Pain01.ogg"
+Hamstring/Pain02	"Sounds/Hamstring/Pain02.ogg"
+Hamstring/Pain03	"Sounds/Hamstring/Pain03.ogg"
+Hamstring/Pain04	"Sounds/Hamstring/Pain04.ogg"
+Hamstring/Pain05	"Sounds/Hamstring/Pain05.ogg"
+Hamstring/Pain06	"Sounds/Hamstring/Pain06.ogg"
+Hamstring/Stun01	"Sounds/Hamstring/Stun01.ogg"
+Hamstring/Ultimate	"Sounds/Hamstring/Ultimate01.ogg"
+Hamstring/Channeling "Sounds/Hamstring/ChannelLoop.ogg"
+
+$random Hamstring/Chase
+{
+	Hamstring/Chase01
+	Hamstring/Chase02
+	Hamstring/Laugh01
+	Hamstring/Laugh02
+	Hamstring/Laugh03
+	Hamstring/Laugh04
+	Hamstring/Laugh05
+}
+
+$random Hamstring/Pain
+{	Hamstring/Pain01	Hamstring/Pain02	Hamstring/Pain03	Hamstring/Pain04	Hamstring/Pain05	Hamstring/Pain06	}
+
+
+$limit Hamstring/Chase 0
+$limit Hamstring/Pain 0
+$limit Hamstring/SStart 0
+$limit Hamstring/SLoop 0
+$limit Hamstring/SStop 0
+$limit Hamstring/Death 0

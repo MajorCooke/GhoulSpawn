@@ -9,3 +9,4 @@
 #include "./Eyesore.zsc"
 #include "./Misty.zsc"
 #include "./SoulHarvester.zsc"
+#include "./Hamstring.zsc"

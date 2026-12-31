@@ -45,6 +45,7 @@ Class GS_Data
 	internal readonly Name ModID;
 	internal readonly Map<Name, GS_TalentData> Talents;
 	internal readonly Map<Name, GS_GhoulData> Ghouls;
+	internal readonly Array<Class<Actor> > Edibles, Inedibles;
 //	internal readonly Map<Name, GS_TraitData> Traits;
 	
 	//--------------------------------------------------------------------------
@@ -86,6 +87,59 @@ Class GS_Data
 				if (gd)		Ghouls.Insert(gd.ID, gd);
 			}
 		}
+		
+		elem = obj.Get("edibles");
+		if (elem)
+		{
+			let arr = GS_JsonArray(elem);
+			if (!arr)	ThrowAbortException(ModID.." edibles: Expected array of strings, got "..elem.GetClassName());
+			
+			for (uint i = 0; i < arr.Size(); i++)
+			{	
+				elem = arr.Get(i);
+				if (!elem)	ThrowAbortException(ModID.." edibles: Expected array members to be strings, got null");
+				GS_JsonString str = GS_JsonString(elem);
+				if (!str)	ThrowAbortException(ModID.." edibles: Expected array members to be strings, got "..elem.GetClassName());
+				Class<Actor> cls = str.s;
+				if (cls)
+				{
+					int pos = Inedibles.Find(cls);
+					if (pos < Inedibles.Size())
+						Inedibles.Delete(pos);
+						
+					pos = Edibles.Find(cls);
+					if (pos >= Edibles.Size())
+						Edibles.Push(cls);
+				}
+			}
+		}
+		
+		elem = obj.Get("inedibles");
+		if (elem)
+		{
+			let arr = GS_JsonArray(elem);
+			if (!arr)	ThrowAbortException(ModID.." inedibles: Expected array of strings, got "..elem.GetClassName());
+			
+			for (uint i = 0; i < arr.Size(); i++)
+			{	
+				elem = arr.Get(i);
+				if (!elem)	ThrowAbortException(ModID.." inedibles: Expected array members to be strings, got null");
+				GS_JsonString str = GS_JsonString(elem);
+				if (!str)	ThrowAbortException(ModID.." inedibles: Expected array members to be strings, got "..elem.GetClassName());
+				Class<Actor> cls = str.s;
+				if (cls)
+				{
+					int pos = Edibles.Find(cls);
+					if (pos < Edibles.Size())
+						Edibles.Delete(pos);
+						
+					pos = Inedibles.Find(cls);
+					if (pos >= Inedibles.Size())
+						Inedibles.Push(cls);
+				}
+			}
+		}
+		
 		/*
 		// 'Traits' array
 		elem = obj.Get("traits");

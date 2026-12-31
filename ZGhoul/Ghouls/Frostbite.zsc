@@ -43,22 +43,51 @@ Class GS_FrostJaw : GS_FrostPart
 
 class GS_Frostbite : GS_GhoulBase abstract
 {
+	enum EFrostParts
+	{
+		pjaw = 0,
+		pdome,
+	};
 	Default
 	{
-		Tag "Frostbite";
+		Health 400;
+		Radius 20;
+		Height 52;
+		Speed 8;
+		MaxStepHeight 64;
+		MaxDropoffHeight 64;
 		+EXTREMEDEATH
-		Scale 0.24;
+		+DONTCORPSE
+		+NOBLOCKMONST
 		DamageType "Ice";
+		Tag "Frostbite";
+		Scale 0.24;
+	}
+	
+	private void FrostChase()
+	{
+	}
+	
+	private void FrostBreath()
+	{
+	}
+	
+	private void FrostChomp()
+	{
 	}
 	
 	States
 	{
 	Spawn:
-		G005 Z 0;
+		G005 Z 0; // For the warping in effect
 	Idle:
-		---- A 8 GhoulLook();
+		TNT1 A 8 GhoulLook();
 		Loop;
-	
+	See:
+		TNT1 A 0 PlaySeeSound();
+	Chase:
+		TNT1 A 1 FrostChase();
+		Loop;
 	
 	}
 	
@@ -154,4 +183,9 @@ class GS_Frostbite : GS_GhoulBase abstract
 		};
 		return ob[random(0, ob.Size()-1)];
 	}
+}
+
+Class GS_FrostBreath : GS_Missile
+{
+	
 }

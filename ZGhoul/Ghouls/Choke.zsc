@@ -35,8 +35,8 @@ class GS_Choke : GS_GhoulBase
 		GS_GhoulBase.DmgThreshold thres;
 		Height 60;
 		Radius 20;
-		Speed 30;
-		Health 700;
+		Speed 20;
+		Health 300;
 		MaxStepHeight 48;
 		SeeSound "Choke/Taunt";
 		ActiveSound "Choke/Chase";
@@ -44,8 +44,6 @@ class GS_Choke : GS_GhoulBase
 		DeathSound "Choke/Death";
 		Species "GS_Choke";
 		Tag "Choke";
-	//	DamageFactor "Sjas", 0.4;
-	//	DamageFactor "Jitter", 0.3;
 	}
 	
 	

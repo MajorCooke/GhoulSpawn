@@ -1,6 +1,31 @@
 [en default]
 
 /*------------------------------------------------------------------------------
+	Shared
+	
+	These traits are commonly found within all ghouls when leveling up.
+------------------------------------------------------------------------------*/
+GST_HEALTHUP_BASE = "HealthUp";
+GST_HEALTHUP_NAME = "Health Bonus";
+GST_HEALTHUP_ICON = "";
+GST_HEALTHUP_DESC =	"Bonus health per level";
+
+GST_DAMAGEUP_BASE = "DamageUp";
+GST_DAMAGEUP_NAME = "Damage Bonus";
+GST_DAMAGEUP_ICON = "";
+GST_DAMAGEUP_DESC = "Bonus damage per level";
+
+GST_SPEEDUP_BASE = "SpeedUp";
+GST_SPEEDUP_NAME = "Speed Bonus";
+GST_SPEEDUP_ICON = "";
+GST_SPEEDUP_DESC = "Bonus speed per level";
+
+GST_RESISTUP_BASE = "ResistUp";
+GST_RESISTUP_NAME = "Resistance Bonus";
+GST_RESISTUP_ICON = "";
+GST_RESISTUP_DESC = "Bonus resistance to damage per level";
+
+/*------------------------------------------------------------------------------
 	Jitterskull
 ------------------------------------------------------------------------------*/
 GST_BONEWALL_BASE = "BoneWall";
@@ -14,7 +39,7 @@ GST_DOUBLECHOMP_BASE = "DoubleChomp";
 GST_DOUBLECHOMP_NAME = "Double Chomp";
 GST_DOUBLECHOMP_ICON = "";
 GST_DOUBLECHOMP_DESC =
-"Charges immediately again after performing 2 normal charges. Only performs"
+"Charges immediately again after performing a normal charge. Only performs"
 "if it can see its target.";
 
 GST_SKULLTAPULT_BASE = "Skulltapult";
@@ -68,35 +93,40 @@ GST_BONEBREAKER_ICON = "";
 GST_BONEBREAKER_DESC =
 "Enemies are slowed massively after taking damage for a short time.";
 
-GST_SWIFTY_BASE = "Swifty";
-GST_SWIFTY_NAME = "Marathon Jitterer";
+GST_SWIFTY_BASE = "Swiftskull";
 GST_SWIFTY_ICON = "";
 GST_SWIFTY_DESC =
 "Jitterskull jitters at full speed regardless of status.";
 
 // Rare
-GST_TELESKULL_BASE = "TeleSkull";
+GST_TELESKULL_BASE = "FloorHugger";
 GST_TELESKULL_NAME = "Floor Hugger";
 GST_TELESKULL_ICON = "";
 GST_TELESKULL_DESC =
-"Jitterskull can move up and down any ledge no matter how tall it is.";
+"Can move up and down any ledge no matter how tall it is.";
 
-
-// Legendary
-GST_PHASER_BASE = "Phaser";
+GST_PHASER_BASE = "PhaseShift";
 GST_PHASER_NAME = "Phase Shift";
 GST_PHASER_ICON = "";
-GST_PHASER_DESC = "Gain Noclip.";
+GST_PHASER_DESC = "Moves through walls.";
 
 GST_IMPACT_BASE = "FocusedImpact";
 GST_IMPACT_NAME = "Focused Impact";
 GST_IMPACT_ICON = "";
 GST_IMPACT_DESC = "Instead of lunge radius, deals tremendous damage from impact.";
 
+// Legendary
+GST_TERRORSKULL_BASE = "Terrorskull";
+GST_TERRORSKULL_NAME = "Terror of the Yurei";
+GST_TERRORSKULL_ICON = "";
+GST_TERRORSKULL_DESC = "Lunges immediately after moving if within distance.";
+
 GST_TEETHCUTTER_BASE = "TeethCutter";
 GST_TEETHCUTTER_NAME = "Teeth Cutter";
 GST_TEETHCUTTER_ICON = "";
 GST_TEETHCUTTER_DESC = "+0.2% damage for every edible swallowed.";
+
+
 
 /*------------------------------------------------------------------------------
 	Sjas
@@ -130,10 +160,10 @@ GST_DECEPTIVEWINDS_ICON = "T_SJAS4";
 GST_AMPPERPAIN_BASE = "AmpPerPain";
 GST_AMPPERPAIN_NAME = "Amp Per Pain";
 GST_AMPPERPAIN_ICON = "";
-GST_AMPPERPAIN_DESC = "Taking damage increases Sjas next damaging attack.";
+GST_AMPPERPAIN_DESC = "Taking damage increases Sjas' next damaging attack. Resets after successful strike.";
 GST_AMPPERPAIN_LONG = 
-"For every 10 damage, Sjas deals 1% increased damage when next dealt to his enemies. "
-"Only resets when successful damage is dealt, and resets one tic later.";
+""
+"";
 
 GST_SEETHINGSILENCE_BASE = "SeethingSilence";
 GST_SEETHINGSILENCE_NAME = "Seething Silence";
@@ -148,18 +178,21 @@ GST_SEETHINGSILENCE_LONG =
 GST_DARKSJAS_BASE = "DarkSjas";
 GST_DARKSJAS_NAME = "Darkest Sinister Jester, the Agonizing Screamer";
 GST_DARKSJAS_ICON = "";
-GST_DARKSJAS_DESC = "Dark Sjas awaits...";
+GST_DARKSJAS_DESC = "Sjas' inner beast craves to break out of its shell...";
 GST_DARKSJAS_LONG = 
-"When Sjas is supposed to die, he instead is re-pieced together by the power "
-"of the Abomination. Gaining an exceptionally excessive health pool, ridiculous "
-"abilities and unbelievable reaction times, he is best suited to fight in open areas."
-"\n\n"
-"Djas disturbs the land and air with his supernatural screams, which creates "
-"massive spikes from the earth and air. He has tremendous explosive power that "
-"can reach a very long way and will rain Hell from the sky."
-"\n\n"
-"This is the hardest boss in the mod, but can be despawned with the options if "
-"he is too challenging.";
+"Upon defeat, transforms into Dark Sjas, a very powerful boss with new abilities. "
+"Extremely dangerous up close. Rains down Hell from the ceiling/sky which sends "
+"waves of damaging spikes in all directions. Launches bouncing shockwaves that "
+"can disrupt projectile trajectories."
+"";
+
+GST_LEGSJAS_BASE = "LegendarySjas";
+GST_LEGSJAS_NAME = "Legendary Sjas";
+GST_LEGSJAS_ICON = "";
+GST_LEGSJAS_DESC = "From a distant plane of Hell, he rises...";
+GST_LEGSJAS_LONG =
+"";
+
 
 /*------------------------------------------------------------------------------
 	Creeper
@@ -178,7 +211,7 @@ GST_GRAVEHUNGER_ICON = "";
 GST_FRESHFEAR_BASE = "FreshFear";
 GST_FRESHFEAR_NAME = "Fresh & Tasty Fear";
 GST_FRESHFEAR_ICON = "";
-GST_FRESHFEAR_DESC = "Creeper heals for all damage dealt during a BOO.";
+GST_FRESHFEAR_DESC = "Creeper heals for all damage dealt during a scare.";
 
 GST_MALEVOMIRAGE_BASE = "MalevoMirage";
 GST_MALEVOMIRAGE_NAME = "Malevolent Mirage";
@@ -197,21 +230,21 @@ GST_GHOULCALLER_DESC = "Upon taking damage, has a chance to summon more ghouls."
 GST_GHOULCALLER_LONG =
 "Depending on health, when taking damage, Creeper has a chance to call for help. "
 "The lower the health, the more frequently he'll conjure his fellows for his "
-"enemies to fight. These ghouls can only have 1/4 his level and cannot be legendary. "
+"enemies to fight. They lack their full strength but are still dangerous."
 "";
 // Rare
 GST_CREEPYMASOCHISM_BASE = "CreepyMasochism";
 GST_CREEPYMASOCHISM_NAME = "Creepy Masochism";
 GST_CREEPYMASOCHISM_ICON = "";
-GST_CREEPYMASOCHISM_DESC = "Creeper lunges forward instead of retreating when damaged.";
+GST_CREEPYMASOCHISM_DESC = "Lunges forward instead of retreating when damaged.";
 
 
 // Legendary
-GST_UNENDINGTERROR_BASE = "UnendingTerror";
-GST_UNENDINGTERROR_NAME = "Unending Terror";
+GST_UNENDINGTERROR_BASE = "BallOfFear";
+GST_UNENDINGTERROR_NAME = "Ball of Fear";
 GST_UNENDINGTERROR_RANK = "Legendary";
 GST_UNENDINGTERROR_ICON = "";
-GST_UNENDINGTERROR_DESC = "Creeper balls can cause BOO. Lower health of victim means higher chance.";
+GST_UNENDINGTERROR_DESC = "Creeper balls can cause a scare. Lower health of victim means higher chance.";
 
 GST_SNAKEEYES_BASE = "SnakeEyes";
 GST_SNAKEEYES_NAME = "Snake Eyes";

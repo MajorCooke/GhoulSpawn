@@ -152,35 +152,32 @@ class GS_JitterJaw : GS_JitterPart
 
 class GS_JitterSkull : GS_GhoulBase
 {
+	const DAMAGE_PLAYER = 100;
+	const DAMAGE_MONSTER = 400;
 	private Vector3 LaunchPos;
 	Default
 	{
 		GS_GhoulBase.PainDelay 10;
 		GS_GhoulBase.DmgThreshold 0;
 		Monster;
-		Health 1000;
+		Health 750;
 		Scale 0.13;
 		Height 70;
 		Radius 25;
 		Speed 15;
 		PainChance 0;
-		+DONTCORPSE
 		+NOBLOCKMONST
 		+QUICKTORETALIATE
 		+NOICEDEATH
-		+NORADIUSDMG
 		+NOFEAR
 		+DONTTHRUST
-		+DONTMORPH
 		+DONTBLAST
-		+DONTGIB
 		+NOBLOOD
 		-ACTIVATEMCROSS
 		+NOTRIGGER
 		+NOTELEPORT
 		+INTERPOLATEANGLES
 		+NOTONAUTOMAP // The parts show up on the automap instead.
-	//	+NOCLIP //disable after april fools
 		MaxStepHeight 64;
 		MaxDropoffHeight 64;
 		BloodType "GS_JitterChip";
@@ -374,7 +371,7 @@ class GS_JitterSkull : GS_GhoulBase
 			Jaw.Alpha = Alpha;
 		}
 	}
-	
+	int MunchCount;
 	private void HandleChewing()
 	{
 		bNOFEAR = !CanChew;
@@ -383,16 +380,21 @@ class GS_JitterSkull : GS_GhoulBase
 		{
 			if (ChewTimer > 0)
 			{
+				if (MunchCount < 1)
+					foreach (mo : Corpses)
+						if (mo) MunchCount++;
+				
+				MunchCount = Clamp(MunchCount, 1, 3);
 				if (--ChewTimer < 1)
 				{
-					PlaySeeSound(true);
+					A_StartSound("Jitterskull/Gulp", CHAN_VOICE, CHANF_OVERLAP);
 					CanChew = false;
 					foreach (mo : Corpses)
 						if (mo)	mo.Destroy();
 					Corpses.Clear();
 					if (Jaw) Jaw.SetStateLabel("Idle");
 				}
-				else	GiveBody(1);
+				else	GiveBody(MunchCount);
 			}
 			else
 			{
@@ -401,6 +403,7 @@ class GS_JitterSkull : GS_GhoulBase
 				if (Jaw)	Jaw.SetStateLabel("Chew");
 			}
 		}
+		else MunchCount = 0;
 	}
 	
 	private void DoPainSound()
@@ -542,17 +545,6 @@ class GS_JitterSkull : GS_GhoulBase
 		A_Stop();
 		bNODROPOFF = false;
 		
-		let it = BehaviorIterator.Create('JitterMislCrasher');
-		Array<JitterMislCrasher> beh; beh.Clear();
-		{
-			JitterMislCrasher bb;
-			while (bb = JitterMislCrasher(it.Next()))
-			{
-				if (bb.Owner.bMISSILE)
-					beh.Push(bb);
-			}
-		}
-		
 		Actor old = Goal;
 		for (int i = 0; i < count; i++)
 		{
@@ -583,9 +575,6 @@ class GS_JitterSkull : GS_GhoulBase
 					if (fn)	fn.Call(self, old);
 				}
 			}
-			
-		//	foreach (ms : beh)
-		//		if (ms)	ms.CheckImpact(self);
 			
 		}
 		if (MustMove)
@@ -646,8 +635,10 @@ class GS_JitterSkull : GS_GhoulBase
 		}
 		return false;
 	}
-	
 	private Array<Actor> Impact;
+	const CHARGE_SPEED = 50.0;
+	const CHARGE_DECAY = 40.0; // Velocity damage decay
+	const CHARGE_DECAY_SQ = CHARGE_DECAY * CHARGE_DECAY;
 	override bool CanCollideWith(Actor mo, bool passive)
 	{
 		if (!mo || mo == self)	return false;
@@ -663,18 +654,54 @@ class GS_JitterSkull : GS_GhoulBase
 			return true;
 			
 		}
-		if (Lunging)
+		if (Lunging && !(vel ~== (0,0,0)))
 		{
 			if (mo && mo.bSHOOTABLE && !mo.bKILLED)
 			{
-				if (AbsAngle(ChargeAngle, AngleTo(mo)) < 90 && Impact.Find(mo) >= Impact.Size())
+				double angto = AbsAngle(ChargeAngle, AngleTo(mo));
+				if (angto < 90 && Impact.Find(mo) >= Impact.Size())
 				{
-					int dmg = (mo is 'PlayerPawn') ? 100 : 300;
 					Impact.Push(mo);
-					mo.DamageMobj(self, self, dmg, DamageType, DMG_USEANGLE, ChargeAngle);
+					
+					int dmg = DAMAGE_MONSTER;
+					
+					// Damage to players is reduced by two things: speed and bodies.
+					// Every body scooped up reduces damage by 10 (to a minimum of 10)
+					// 
+					if (mo is 'PlayerPawn')
+					{
+						if (!mo.player || mo.player.mo != mo) // Do no damage to voodoo dolls.
+							return true;
+					
+						dmg = DAMAGE_PLAYER;
+						
+						// Bodies reduce damage down to 1/10.
+						int count = 0;
+						
+						double dplr = round(double(DAMAGE_PLAYER)) * 0.1;
+						
+						if (Corpses.Size() > 0)
+							foreach (mon : Corpses)
+								if (mon)	count++;
+						
+						if (count > 0)
+							dmg = dmg - (count * int(dplr));
+						
+						// Velocity reduces damage down to a minimum of 1/10.
+						if (dmg > dplr)
+						{
+							double dvel = vel.LengthSquared();
+							
+							if (dvel < CHARGE_DECAY_SQ)
+								dmg = int(double(dmg) * Clamp(dvel / CHARGE_DECAY_SQ, 0.0, 1.0));
+						}
+						dmg = Max(dplr, dmg);
+					}
+					if (dmg > 0)
+						mo.DamageMobj(self, self, dmg, DamageType, DMG_USEANGLE, ChargeAngle);
 				}
 			}
-			if (AddCorpse(mo) || mo.bKILLED)
+			if (AddCorpse(mo) || mo.bKILLED || (mo.bCORPSE))
 				return false;
 		}
 		return true;
@@ -689,7 +716,8 @@ class GS_JitterSkull : GS_GhoulBase
 		}
 	}
 	
-	// Spawn bone chips.
+	// Spawn bone chips. While technically bloodless, needs special code to
+	// spawn these chips.
 	override int DamageMobj(Actor i, Actor s, int damage, Name mod, int flags, double angle)
 	{
 		int dmg = Super.DamageMobj(i, s, damage, mod, flags, angle);
@@ -720,7 +748,7 @@ class GS_JitterSkull : GS_GhoulBase
 		}
 		return dmg;
 	}
-	
+	// Take double damage from players while chewing.
 	override int TakeSpecialDamage(Actor i, Actor s, int dmg, Name dtype)
 	{
 		if (ChewTimer > 0)

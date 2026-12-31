@@ -14,6 +14,11 @@ class GS_GhoulBase : Actor abstract
 	meta bool NormalSpawn;
 	Property NormalSpawn: NormalSpawn;
 	
+	// Starting level
+	internal readonly int GLevel, MaxLevel;
+	Property GLevel: GLevel;
+	Property MaxLevel: MaxLevel;
+	
 	protected int DmgThreshold, DmgTic, PainDelay;
 	Property DmgThreshold: DmgThreshold;
 	Property DmgTic: DmgTic;
@@ -26,6 +31,8 @@ class GS_GhoulBase : Actor abstract
 	
 	Default
 	{
+		GS_GhoulBase.GLevel 1;
+		GS_GhoulBase.MaxLevel 66;
 		GS_GhoulBase.DmgThreshold 10;
 		GS_GhoulBase.PainVolume 1.0;
 		GS_GhoulBase.PainDelay 10;		// How many ticks to wait before sounding pain again.
@@ -43,9 +50,11 @@ class GS_GhoulBase : Actor abstract
 		+NOICEDEATH
 		+NOTELESTOMP
 		+DONTMORPH
+		+ALWAYSTELEFRAG
 		MaxSlopeSteepness 0;
 		DamageFactor "Crushing", 20.0; // An easy way to kill them.
 		DamageFactor "Drowning", 0.0;
+		Species "Ghoul";
 	}
 	
 	override void PostBeginPlay()
@@ -88,39 +97,7 @@ class GS_GhoulBase : Actor abstract
 		}
 		return false;
 	}
-	
-	override int TakeSpecialDamage(Actor i, Actor s, int dmg, Name type, int flags, double angle)
-	{
-		if (dmg < 1 || (flags & (DMG_NO_FACTOR|DMG_FORCED)))
-			return dmg;
-				
-		// 
-		if (type != 'None' && !Factors.CheckKey(type))
-		{
-		//	Console.Printf(GetClassName()..": Type "..type.." not found, switching to None");
-			type = 'None';
-		}	
-		double fac = 1.0;
-		bool good = false;
 		
-		[fac, good] = Factors.CheckValue(type);
-		if (good)
-		{
-			int odmg = dmg;
-			dmg = int(round(double(dmg) * fac));
-			
-		//	if (fac > 0.0)
-		//		dmg = max(1, dmg);
-			
-		//	if (type != 'None')
-		//		Console.Printf(GetClassName().." ("..type.." %.2f): %d --> %d", fac, odmg, dmg);
-				
-				
-			
-		}
-		return dmg;
-	}
-	
 	protected int CurDmg;
 	protected Array<Actor> Targets;
 	override int DamageMobj(Actor i, Actor s, int damage, Name mod, int flags, double angle)
@@ -140,27 +117,34 @@ class GS_GhoulBase : Actor abstract
 		}
 		
 		Actor tar = Target;
-		int dmg = Super.DamageMobj(i, s, damage, mod, flags|DMG_NO_PAIN, angle);
+		int dmg = damage;
+		
+		// Handle JSON damage types
+		if (!(flags & (DMG_FORCED|DMG_NO_FACTOR)))
+		{
+			double fac = 1.0;
+			bool good = false;
+			
+			[fac, good] = Factors.CheckValue(mod);
+			if (good)
+			{
+				int odmg = dmg;
+				dmg = int(round(double(odmg) * fac * DamageFactor));
+			}
+			else
+				dmg = ApplyDamageFactor(mod, dmg);
+			
+			flags |= DMG_NO_FACTOR;
+		}
+		
+		dmg = Super.DamageMobj(i, s, dmg, mod, flags|DMG_NO_PAIN, angle);
 		
 		if (bKILLED || dmg < 1)	return dmg;
-
+		
+		
 		// Remember this target and attack them in order of most recent.
 		if (tar != Target)
 		{
-			/*
-			Actor who = null;
-			if (s && s == target)
-				who = s;
-			else if (i)
-			{
-				if (i == target)
-					who = i;
-				else if (i.target && i.target == target)
-					who = i.target;
-			}
-			if (who)
-				HandleDamager(who);
-			*/
 			HandleDamager(Target);
 		}
 		
@@ -312,10 +296,16 @@ class GS_GhoulBase : Actor abstract
 			Target = mo;
 			Threshold = DefThreshold;
 			SetState(FindState("See"));
+			bFLOAT = Default.bFLOAT;
 		}
 	}
 	
-	
+	override bool CanCollideWith(Actor other, bool passive)
+	{
+		if (bDORMANT && (other is 'GS_GhoulBase' || other is 'PlayerPawn' || other.bISMONSTER || other.bMISSILE))
+			return false;
+		return true;
+	}
 	
 	
 	//--------------------------------------------------------------------------
@@ -351,6 +341,7 @@ class GS_GhoulBase : Actor abstract
 	void Materialize(bool instant = false)
 	{
 		if (!bDORMANT || bKILLED)	return;
+		bFLOAT = false;
 				
 		let mo = GS_Materializer(Spawn("GS_Materializer", pos, ALLOW_REPLACE));
 		if (mo)
@@ -399,6 +390,7 @@ class GS_GhoulBase : Actor abstract
 
 class GS_Materializer : Actor
 {
+	const tnoise = 0.83;
 	const fadetime = (1.0 / (35.0 * 4.0));
 	bool instant;
 	Default
@@ -420,10 +412,12 @@ class GS_Materializer : Actor
 			bYFLIP = master.bYFLIP;
 			A_FadeOut(1.0, FTF_CLAMP);
 			A_SetSize(master.radius, master.height);
+			A_StartSound("GS/TeleLoop", 666, CHANF_LOOP, 0.01);
 		}
 		else Destroy();
 	}
 	
+	private double prevalf;
 	private void Fade()
 	{
 		if (!Master)
@@ -441,17 +435,24 @@ class GS_Materializer : Actor
 		if (!instant && alpha < 1.0)
 		{
 			if (count > 34)
+			{
+				prevalf = alpha;
 				A_FadeIn(fadetime, FTF_CLAMP);
+				if (prevalf < tnoise && alpha >= tnoise)
+					A_StartSound("GS/TeleLong", 555, CHANF_OVERLAP);
+			}
 			else	count++;
 			Master.A_SpawnItemEx("GS_MatFlame", 
 				random(0, radius), 0, random(0, height * 0.75),
 				frandom(2,10), 0, 0, random(0,359), SXF_NOCHECKPOSITION);
 			SetOrigin(Master.pos, true);
+			A_SoundVolume(666, clamp(alpha * 2.0, 0.0, 1.0));
 		}
 		else
 		{
 			Master.Activate(target);
-			A_StartSound("brain/spit",CHAN_VOICE);
+			A_StartSound("brain/spit", CHAN_VOICE);
+			A_StartSound("GS/Spawn", 666);
 			A_Burst("GS_BlackParticle");
 		}
 	}
@@ -490,12 +491,13 @@ class GS_BlackParticle : GS_GhoulFX
 	States
 	{
 	Spawn:
-		TNT1 AAAAAAAAAAAA 0
+		TNT1 A 0;		
+		TNT1 A 1
 		{
-			A_SpawnParticle(000000, SPF_RELATIVE|SPF_FULLBRIGHT, random(30, 60), random(30, 60), random(0,359),
-				0,0,0,random(30,60),0,0,-0.5, 0, 0.1,1, -1, 0.2);
+			for (int i = 0; i < 12; i++)
+				A_SpawnParticle(000000, SPF_RELATIVE|SPF_FULLBRIGHT, random(30, 60), random(30, 60), random(0,359),
+					0,0,0,random(30,60),0,0,-0.5, 0, 0.1,1, -1, 0.2);
 		}
-		TNT1 A 1;
 		Stop;
 	}
 }
@@ -511,7 +513,7 @@ class GS_MatFlame : GS_GhoulFX
 	States
 	{
 	Spawn:
-		FIRE A 4 NoDelay A_StartSound ("vile/firecrkl", CHAN_BODY, 0, 1.0);
+		FIRE A 4 ;// NoDelay A_StartSound ("vile/firecrkl", CHAN_BODY, 0, 1.0);
 		FIRE BCDEFGH 4;
 		Stop;
 	}
@@ -544,10 +546,10 @@ Class GhoulDeathExplo : GS_GhoulFX
 			{
 				Scale *= frandom[rng](3.0, 4.0);
 			//	SetStateLabel("Huge");
-				A_StartSound("Ghoul/Explode2");
+				A_StartSound("GS/Explode2");
 			}
 			else 
-				A_StartSound("Ghoul/Explode1");
+				A_StartSound("GS/Explode1");
 		}
 	}
 	

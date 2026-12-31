@@ -71,7 +71,7 @@ class GS_EventStatic : StaticEventHandler
 		if (boost)
 		{
 			int hnum = int.min;
-			uint i = 0;
+			int i = 0;
 			for (i = 0; i < Weights.Size(); i++)
 				hnum = max(hnum, Weights[i]);
 					
@@ -213,8 +213,6 @@ class GS_Event : EventHandler
 		{
 			Ghoul.ev = self;
 			Ghoul.Deactivate(null);
-			Ghoul.bINVISIBLE = true;
-			Ghoul.bSOLID = false;
 		}
 	}
 	private Actor plr;
@@ -293,6 +291,8 @@ class GS_Event : EventHandler
 					Ghoul.bNOTRIGGER = true;
 					Ghoul.Speed = Max(30, Ghoul.Speed);
 					Ghoul.A_Wander();
+					if (random[rng](1,4) == 1)
+						Ghoul.RandomChaseDir();
 				}
 				Ghoul.Speed = Ghoul.Default.Speed;
 				Ghoul.bNOTRIGGER = Ghoul.Default.bNOTRIGGER;
@@ -303,7 +303,7 @@ class GS_Event : EventHandler
 				Ghoul.BlockingCeiling = null;
 				Ghoul.BlockingMobj = null;
 				Ghoul.bTHRUACTORS = true;
-				bool check = Ghoul.CheckPosition(Ghoul.Pos.XY);
+				bool check = Ghoul.TryMove(Ghoul.Pos.XY, Ghoul.bDROPOFF);
 				Ghoul.bTHRUACTORS = false;
 				
 				if (!check)

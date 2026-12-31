@@ -227,7 +227,7 @@ extend Class GS_GhoulData
 				if (arr.Size() < 1 || arr.Size() > 2)
 					ThrowAbortException("GS_GhoulData: 'drops' object member in "..st.s.." 'count' array size expected to be size [1,2], got %d", arr.Size());
 					
-				for (int i = 0; i < arr.Size(); i++)
+				for (uint i = 0; i < arr.Size(); i++)
 				{
 					elem = arr.Get(i);
 					if (!elem)	ThrowAbortException("GS_GhoulData: 'drops' object member in "..st.s.." 'count' array members expected as int, got null");

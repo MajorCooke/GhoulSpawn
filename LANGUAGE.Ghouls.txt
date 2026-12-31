@@ -1,5 +1,18 @@
 [en default]
 
+// To add lore/description/tips to new ghouls, simply name it GSL_<actorname>_<LORE/DESC/TIPS>
+// and the engine will automatically handle it. DO NOT include the GS_ suffix
+// in the language strings! It's automatically stripped out.
+
+GSL_EXAMPLEGHOUL_LORE = 
+"This is where the lore of the ghoul goes.";
+
+GSL_EXAMPLEGHOUL_DESC =
+"This is example description for the menus.";
+
+GSL_EXAMPLEGHOUL_TIPS =
+"* Here is where tips for handling the ghoul appear.";
+
 /*------------------------------------------------------------------------------
 	Yurei
 ------------------------------------------------------------------------------*/
@@ -17,51 +30,64 @@ GSL_YUREI_LORE =
 "\n\n"
 "She kept to herself for a long time, wanting to be left alone to her own devices. "
 "But the absence of her parents naturally brought inquiries from people connected "
-"to them, disappearing into the forest - never to be seen again."
+"to them. They never returned. Only a few souls were lucky enough to emerge, only "
+"to speak of horrors uncounted within the forest; tales of gore and terrible beings"
+"haunting the place. One of them was executed for causing quite a ruckus. Those "
+"survivors who stayed in the town overnight were found lifeless in their beds, "
+"pale as a ghost."
 "\n\n"
-"Yet the memories of her being paraded around like a freak lingered, with many "
-"pointing and laughing while she was whipped and beaten without mercy. Her mind "
-"was made up... Humanity is evil, and all who enter her forest would pay the price "
-"in blood for their transgressions."
+"The Yurei desired solitude, but the intruding humans were becoming a problem."
+"She was more than happy to devour their souls, but she was still vulnerable."
+"She called out to all the spirits of the world and from the afterlife, seeking"
+"allies who would exact vengeance for her while she gathers power."
 "\n\n"
-"With the souls she devours, her power grows, and soon was able to manifest the "
-"aid of other beings as horrific undeath to grant death to the living. Despite "
-"the setback with a hunter, she was down but not out, and rose once more with "
-"an ever growing army, in time for Hell to begin its assault on humanity..."
+"They reside within the Forbidden Forest. The more souls they claim, the stronger "
+"she becomes, and the closer Earth is brought towards Armageddon. The arrival "
+"of the demons has put her plans in jeopardy however. Their hunger for souls is"
+"directly conflicting with her own, forcing her to fight them as well, lest she"
+"lose her leverage and be damned for all eternity...";
+
+GSL_YUREI_DESC =
+"";
+
+GSL_YUREI_TIPS =
 "";
 
 /*------------------------------------------------------------------------------
-	Malisaf
+	Malifas
 ------------------------------------------------------------------------------*/
 GSL_MALIFAS_LORE =
-"Little is known about Satan's right hand, other than he is responsible for "
-"aiding Satan in corrupting the roots of the world long before humanity even "
-"existed. For meddling directly with the fates of mortals, he was cast down to "
-"Earth, and his impact would become the site of corruption. Enraged by this "
-"'betrayal', he sought to further undermine and twist everything he could as"
-"vengeance. He twisted his own aura to be one of pure malevolence and spread the "
-"seeds of hate and violence through all living things that came near his prison, "
-"and from there it would blossom to infect the giants roaming the land..."
+"Malifas is the malevolent left hand of Satan, paired with Alastor as the right. "
+"Malifas was once an angel with an attitude and a staunch opposer of humanity, "
+"viewing the creatures as abominations for not possessing the perfect grace "
+"angels had. He was caught meddling with humanity and rebuked, but his staunch "
+"refusal to heed the laws had him cast down in a gilded prison onto Earth. "
 "\n\n"
-"Heaven would not take this insult lightly. Satan, just condemned for his refusal"
-"to bow to humanity and waging a losing war, was cast down with a meteor upon "
-"Malisaf's prison, blasting them both into a void that was soon flooded with their "
-"wrath and agony, along with those who sided with them. Thus, this void was warped "
-"into the fiery abyss known as the home of evil: Hell."
+"Enraged at this 'betrayal', he screamed and thrashed powerlessly from within "
+"his cage as he was forced to watch Earth mature around him. His wrath grew "
+"and produced a powerful infecting corruption, causing all that come near his "
+"cage to wither or become unreasonably violent."
 "\n\n"
-"Yet it wouldn't be the end of their attempts to corrupt humanity. Malifas still "
-"had a way to warp minds of any living entity, albeit highly limited. But it would "
-"set into motion the events of today - the infection of the Yurei, the twisting of "
-"Jitterskull and his race, and so much more. Eventually, such a shadow over the "
-"world would lead to the UAC opening a strong enough connection by mistake, and "
-"paving the way for a death toll ranging in the billions."
+"Satan was soon cast down upon his cage as punishment for starting the war in "
+"Heaven, along with many angels who sided with him. His impact was so strong, it "
+"caused the extinction of the giants and the dinosaurs who were infected by "
+"Malifas' corrupting influence. Satan, Malifas, and all the fallen were then cast "
+"and sealed into a void dimension, where their hatred for humanity turned the "
+"area into Hell, an infinite dimension that seeks to devour all in eternal "
+"suffering."
 "\n\n"
-"Yet even with the failure of the invasion and the Yurei suffering many setbacks, "
-"he continues to wait within the darkest pits of Hell, biding his time for a "
-"champion to arrive, one so powerful, but one that ultimately falls to his schemes. "
-"All according to his and Satan's plans..."
+"But this would not be the last of Malifas' meddling. The fallen angels landfall "
+"still lingers with their cursed energy, and humanity will be subjected to "
+"the effects of free will and the events of Eden. The Yurei is the latest "
+"victim of his schemes, and he won't stop until he sees the Earth and Heaven "
+"fall to Hell's fury."
 "";
 
+GSL_MALIFAS_DESC =
+"";
+
+GSL_MALIFAS_TIPS =
+"";
 
 /*------------------------------------------------------------------------------
 	Jitterskull
@@ -323,24 +349,56 @@ GSL_HAMSTRING_LORE =
 "\n\n"
 "The Yurei gave him the chance to continue his reign of terror, to put more souls "
 "on strings, making his death a mere minor setback. He holds no grudges, just pure "
-"wicked desires to slice humanity up and enjoy the carnage.";
+"wicked desires to slice humanity up and enjoy the carnage. Occasionally he "
+"like to reel in his catches with his horrifying tongue and drag them in for a "
+"meal...";
 
 /*------------------------------------------------------------------------------
-	Jugulum
+	Vulcania
 ------------------------------------------------------------------------------*/
-GSL_JUGULUM_LORE =
-"A master of fire in life, the pyromancer worshipped a fire spirit capable of many "
-"great and terrible acts. The false god demanded sacrifices, regardless of sinner "
-"or saint. While the spirit also did many wondrous things and saved many lives, it "
-"was also in its own interest which it did so. And it used the pyromancer to do its "
-"dirty work, enslaving his soul and eventually possessing his body, and going on "
-"a rampage, transfiguring the pyromancer into a bloodthirsty fire-breathing beast. "
+GSL_VULCANIA_LORE =
+"Born to a wealthy class of individuals, Valia had a bit of a cruel streak when "
+"growing up brought on by her parents and siblings, but she would later take this "
+"too far even for them, and was cast out of the family and their will. "
 "\n\n"
-"After devouring countless people, the rest of the tribes lured him deep into a cave "
-"with the lure of helpless children, but it was a trick. The UAC bombed the roof "
-"and collapsed it, sinking the beast into a lava pit with stalactites driving it "
-"deep into the river of fire."
+"Embittered by this, she plotted revenge and hired a man to ensure a tragedy would "
+"befall them in the form of a road giving way and casting them over a steep cliff "
+"that they couldn't survive. However, she knew she would receive nothing but the "
+"satisfaction of cutting their lives short."
+"\n\n" 
+"She and the mercenary wound up settling down together, marrying and giving birth "
+"to the human who would later become the Yurei - but Valia's cruel streak continued "
+"and demanded absolute perfection out of the Yurei, far worse than what was expected "
+"of her. Disgusted by her weakness, she and her husband killed her in cold blood. "
+"She became the Yurei's first victim of vengeance, for dealing the killing blow"
+"on the Yurei's former life."
 "\n\n"
-"While the Pyromancer's soul was freed, the monster that possessed him was called "
-"by the Yurei and resurrected to bring forth a fiery death to any human it crosses "
-"by belching magma blasts and erupting the ground beneath their feet with explosives.";
+"Later, she would be resurrected into a figure of torment. Unlike other ghouls, "
+"Vulcania had to endure thorough mesmerizing in order to be a suitable puppet. "
+"Instilled with the Yurei's fiery hatred scorching her pained body, the only "
+"relief she finds is brief, by killing someone - a Hell made for her designed "
+"justly so by the Yurei, through bursts of flame."
+"";
+
+/*------------------------------------------------------------------------------
+	Aldan
+------------------------------------------------------------------------------*/
+GSL_ALDAN_LORE =
+"Being born into a family where murder makes money is an omen. Raised not to care"
+"for anything other than cash, it made Aldan the perfect hitman His family smothered "
+"and destroyed any attempts to have emotions, teaching him about the cruelty "
+"of the world, and how it will always be them against all others. "
+"\n\n"
+"Not only did he strike it rich when he met Valia, she was also beautiful as a "
+"pearl. She liked his ability to harden his heart to the crimes of killing, and "
+"they found themselves with similar goals, eventually falling in love and having "
+"their only daughter, the Yurei. Yet it was clear, the child had rotten genetics. "
+"\n\n"
+"The constant abuse did not toughen them up as they had when they were young. It "
+"only made the Yurei break down into greater sorrow as a child. All these loathsome "
+"qualities were only going to be made worse. She was a dud to them. "
+"\n\n"
+"Despising the face of her father and enjoying his cries for help whenever pained, "
+"she takes great pleasure in watching him being forced to kill for her - but even "
+"greater joy when his mankind hurts him in battle. Some may even hear her giggling "
+"at times, indulging in her sweet revenge...";

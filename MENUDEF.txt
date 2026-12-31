@@ -30,9 +30,9 @@ Optionmenu "GhoulSpawnOptions"
 	StaticText "Escalations", GOLD
 	Slider "$GS_ESCCHANCE_NAME", GS_EscChance, 0, 100, 1
 	ToolTip "$GS_ESCCHANCE_INFO"
-	Slider "$GS_ESCGHOULSMIN_NAME", GS_EscGhoulsMin, 2, 10, 1
+	Slider "$GS_ESCGHOULSMIN_NAME", GS_EscGhoulsMin, 2, 50, 1
 	ToolTip "$GS_ESCGHOULSMIN_INFO"
-	Slider "$GS_ESCGHOULSMAX_NAME", GS_EscGhoulsMax, 2, 10, 1
+	Slider "$GS_ESCGHOULSMAX_NAME", GS_EscGhoulsMax, 2, 50, 1
 	ToolTip "$GS_ESCGHOULSMAX_INFO"
 	
 	StaticText ""

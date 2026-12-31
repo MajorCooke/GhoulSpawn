@@ -1,6 +1,6 @@
 [en default]
 
-GS_VERSION = "Alpha 1";
+GS_VERSION = "Alpha 3";
 
 GS_KEYBINDS_NAME = "Ghoul Spawn Keybinds";
 GS_KEYBINDS_INFO = "Keybinds specific to Ghoul Spawn";

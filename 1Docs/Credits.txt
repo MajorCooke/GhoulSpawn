@@ -10,8 +10,9 @@ Major Cooke
 =================
 *** Resources ***
 =================
-Ghoul's Forest 
+Ghoul's Forest
 Ghouls vs Humans (& Multiverse)
+Negatronica
 	Sprites & Sounds
 	
 Icytux
@@ -19,6 +20,10 @@ Icytux
 	
 OPERAINCEPTION
 	Sprite edits
+	Hamstring (aka Juggernaut) sprites
+	
+Diablo 4
+	Sounds
 
 ==============
 *** Coding ***

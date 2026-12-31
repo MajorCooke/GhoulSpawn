@@ -11,3 +11,8 @@ enum EGSConstants
 	GS_SPAWN_WEIGHT = 1,	// Whenever a ghoul is selected, their chance is reduced to this.
 	GS_SPAWN_ADD = 1		// Weight to add to each counter, boosting spawn chances 
 };
+
+enum EGSDebug
+{
+	GSD_JITTERDMG = 1
+};
